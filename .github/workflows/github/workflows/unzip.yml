@@ -1,0 +1,19 @@
+
+name: Unzip project
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip and commit
+        run: |
+          unzip -o Flavor-flow_ready_to_push.zip
+          rm -f Flavor-flow_ready_to_push.zip git-commands.md
+          git config user.name "${{ github.actor }}"
+          git config user.email "${{ github.actor_id }}+${{ github.actor }}@users.noreply.github.com"
+          git add -A
+          git commit -m "Add FlavorFlow source code"
+          git push
